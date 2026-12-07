@@ -206,6 +206,9 @@ val Outfit = FontFamily(
     },
 )
 
+/** Reusable brand font for Muzo logo elements. */
+val SoraBold = FontFamily(Font(R.font.sora_bold, FontWeight.Bold))
+
 private fun TextStyle.outfit(weight: FontWeight? = null, spacing: Float? = null) =
     copy(fontFamily = Outfit, fontWeight = weight ?: fontWeight, letterSpacing = spacing?.sp ?: letterSpacing)
 

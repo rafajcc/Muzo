@@ -187,9 +187,9 @@ private fun VerifyComputer() {
     }
     Surface(color = scheme.surfaceContainerHigh, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("OpenTune's own source", style = MaterialTheme.typography.titleMedium)
+            Text("Muzo's own source", style = MaterialTheme.typography.titleMedium)
             Text(
-                "It plays only for devices the official app vouches for. Approve this computer once from OpenTune on your Android phone or TV; access lasts up to 12 hours.",
+                "It plays only for devices the official app vouches for. Approve this computer once from Muzo on your Android phone or TV; access lasts up to 12 hours.",
                 style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant,
             )
             val now = System.currentTimeMillis()

@@ -28,6 +28,7 @@ import org.robolectric.annotation.GraphicsMode
 class HomePicksTest {
     @get:Rule val compose = createAndroidComposeRule<androidx.activity.ComponentActivity>()
     @Test fun picksLeadHomeAndHistoryIsOneTapAway() {
+        com.opentune.i18n.Tr.use(compose.activity, "en")
         val picks = HomeShelf("Recommended for you", (1..8).map { ShelfItem("Song $it", "Artist", null, "id$it", null) })
         ScreenCache.put("home:${com.opentune.data.settings.AppSettings.playback.value.recommender.name}", listOf(picks))
         compose.setContent {

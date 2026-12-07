@@ -115,7 +115,7 @@ fun SettingsScreen(nav: TvNav) {
             }
         }
         item { Heading("About") }
-        item { SettingRow("OpenTune for TV", "Version ${com.opentune.core.BuildConfig.VERSION_NAME}", null) {} }
+        item { SettingRow("Muzo for TV", "Version ${com.opentune.core.BuildConfig.VERSION_NAME}", null) {} }
     }
 }
 

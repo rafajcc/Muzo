@@ -188,6 +188,8 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
     else -> null
 }
 
+private val TvSoraBold = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(com.opentune.core.R.font.sora_bold, androidx.compose.ui.text.font.FontWeight.Bold))
+
 @Composable
 private fun TopBar(nav: TvNav, current: Dest, player: TvPlayer) {
     val song by player.currentSong.collectAsState()
@@ -198,7 +200,7 @@ private fun TopBar(nav: TvNav, current: Dest, player: TvPlayer) {
         Modifier.fillMaxWidth().padding(horizontal = TvSafe.Horizontal, vertical = TvSafe.Vertical),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("OpenTune", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(end = 28.dp))
+        Text("Muzo", style = MaterialTheme.typography.titleLarge, fontFamily = TvSoraBold, modifier = Modifier.padding(end = 28.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Tabs.forEach { tab ->
                 TvPill(

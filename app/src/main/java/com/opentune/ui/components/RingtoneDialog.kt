@@ -69,7 +69,7 @@ fun RingtoneDialog(song: Song, onDismiss: () -> Unit) {
     }
     val systemSettings = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (Ringtones.allowed(context)) proceed()
-        else com.opentune.data.Pills.error("OpenTune needs \"Modify system settings\" to change the ringtone", context)
+        else com.opentune.data.Pills.error("Muzo needs \"Modify system settings\" to change the ringtone", context)
     }
 
     FloatingDialog(

@@ -180,7 +180,7 @@ fun LinkDeviceScreen(
                             "Send what's playing to a Chromecast, a Google speaker or a TV that plays over the network.",
                         ) {
                             Step(1, "Join the same Wi-Fi", "The speaker or TV and this phone need to be on the same network.")
-                            Step(2, "Pick it from the list", "OpenTune looks for devices nearby. The phone stays the remote.", last = true) {
+                            Step(2, "Pick it from the list", "Muzo looks for devices nearby. The phone stays the remote.", last = true) {
                                 Buttons({ SheetButton("Find devices", onClick = { casting = true }, icon = Icons.Rounded.Cast, tone = SheetTone.Primary) })
                             }
                         }

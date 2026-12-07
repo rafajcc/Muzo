@@ -109,13 +109,15 @@ fun WatchApp(player: WatchPlayer) {
     }
 }
 
+private val WearSoraBold = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(com.opentune.core.R.font.sora_bold, androidx.compose.ui.text.font.FontWeight.Bold))
+
 @Composable
 private fun Home(player: WatchPlayer, onOpen: (String) -> Unit) {
     val song by player.currentSong.collectAsState()
     val list = rememberScalingLazyListState()
     ScreenScaffold(scrollState = list) { padding ->
         ScalingLazyColumn(state = list, contentPadding = padding, modifier = Modifier.fillMaxSize()) {
-            item { ListHeader { Text("OpenTune") } }
+            item { ListHeader { Text("Muzo", fontFamily = WearSoraBold) } }
             song?.let { s ->
                 item {
                     Button(

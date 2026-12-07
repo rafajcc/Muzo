@@ -106,7 +106,7 @@ internal fun SettingsPage() {
                             Group.ACCOUNTS -> ConnectedSection()
                             Group.SERVER -> ServerSection()
                             Group.ABOUT -> Section("About") {
-                                Text("OpenTune ${BuildConfig.VERSION_NAME} for computers", style = MaterialTheme.typography.bodyLarge)
+                                Text("Muzo ${BuildConfig.VERSION_NAME} for computers", style = MaterialTheme.typography.bodyLarge)
                                 Text(
                                     "Settings and playlists are kept in ${appContext.getFilesDir().parentFile.absolutePath}.",
                                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -387,9 +387,9 @@ private fun AppearanceSection() {
 private fun WindowRows() {
     val own by WindowsFrame.ownFrame.collectAsState()
     SwitchRow(
-        "OpenTune's own title bar",
+        "Muzo's own title bar",
         "Close, minimise and zoom at the head of the sidebar, and the window is moved by the empty parts of the bars." +
-            if (own != WindowsFrame.drawn) " Takes effect when OpenTune next opens." else "",
+            if (own != WindowsFrame.drawn) " Takes effect when Muzo next opens." else "",
         own,
     ) { WindowsFrame.setOwnFrame(it) }
     // A material needs the window made see-through, which happens only with the app's own title bar on Windows 11.

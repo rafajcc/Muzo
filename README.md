@@ -33,7 +33,7 @@
   <a href="https://rookieenough.github.io/Orion-Data/redirect.html?id=opentune&icon=https%3A%2F%2Fjustshivv.github.io%2FOpentune%2Ficon-512.png"><img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/refs/heads/main/assets/orion-badge.png" alt="Get it on Orion Store" height="52"></a>
 </p>
 
-# OpenTune
+# Muzo
 
 A free music player for the YouTube Music catalogue, with no ads, no account
 and no subscription. It runs on Android phones and TVs, Windows, macOS, Linux
@@ -52,7 +52,7 @@ and in the browser. Sign in only if you want your likes and playlists.
 | Where | How |
 |---|---|
 | **Android phone or tablet** | Download the APK from the [latest release](https://github.com/justshivv/Opentune/releases/latest), open it and allow the install. Android 8.0 or newer. |
-| **Android TV, Google TV** | Install `OpenTune-TV-<version>.apk` from the [releases](https://github.com/justshivv/Opentune/releases) and sign in by scanning a code with your phone. [More](docs/install.md#android-tv) |
+| **Android TV, Google TV** | Install `Muzo-TV-<version>.apk` from the [releases](https://github.com/justshivv/Opentune/releases) and sign in by scanning a code with your phone. [More](docs/install.md#android-tv) |
 | **Windows, macOS, Linux** | Desktop builds are attached to the [latest release](https://github.com/justshivv/Opentune/releases/latest). |
 | **Browser** | Open the [web player](https://justshivv.github.io/Opentune/player/). It needs a small companion extension. [More](docs/install.md#web-player-preview) |
 | **iPhone, iPad** (early build) | Through SideStore or AltStore, with your own Apple ID. [Steps](docs/install.md#iphone-and-ipad) |
@@ -124,7 +124,7 @@ signing and the project layout are in [docs/building.md](docs/building.md).
 
 ## Privacy
 
-OpenTune has no ads and needs no account. Usage counting sends a random
+Muzo has no ads and needs no account. Usage counting sends a random
 installation ID, the app version and daily play totals; never song names,
 accounts or listening history. You can turn it off under Settings › About.
 [What is counted](docs/usage-counts.md) · [Privacy policy](https://justshivv.github.io/Opentune/privacy/)
@@ -138,13 +138,20 @@ Questions, ideas and bug reports are welcome on
 ## Disclaimer
 
 The screenshots show real albums, artists and songs to show the app as it's
-used. Cover art, names and recordings belong to their owners. OpenTune isn't
+used. Cover art, names and recordings belong to their owners. Muzo isn't
 affiliated with or endorsed by YouTube, Google, Spotify or any artist or label
 shown.
 
+## Origin & Attribution / Proyecto Derivado
+
+**Muzo** es una aplicación derivada (fork) basada en el código original de [OpenTune](https://github.com/justshivv/Opentune), creado por `justshivv` y sus colaboradores.
+
+- **Repositorio original:** [github.com/justshivv/Opentune](https://github.com/justshivv/Opentune)
+- **Autores y contribuidores originales:** `justshivv` y la comunidad de OpenTune.
+- **Licencia:** GNU General Public License v3.0 (GPL-3.0).
+
+Muzo mantiene todos los avisos de copyright originales, la licencia GPL-3.0 y las atribuciones a proyectos terceros.
+
 ## License
 
-OpenTune is licensed under the GNU General Public License v3.0. See
-[LICENSE](LICENSE). Code, libraries, fonts and data from other projects are
-listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), as their licences
-require.
+Muzo (derivado de OpenTune) está licenciado bajo la GNU General Public License v3.0. Consulta [LICENSE](LICENSE). Los códigos, librerías, fuentes y datos de otros proyectos se listan en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) como requieren sus licencias.
