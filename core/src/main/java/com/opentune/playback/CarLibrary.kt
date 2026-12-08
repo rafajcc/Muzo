@@ -116,7 +116,8 @@ class CarLibrary(private val context: Context) {
         val single = items.singleOrNull()
         if (single != null) {
             val query = single.requestMetadata.searchQuery
-            if (single.mediaId.isEmpty() && query != null) return voice(query)
+            val extras = single.requestMetadata.extras
+            if (single.mediaId.isEmpty() && (query != null || extras != null)) return voice(query, extras)
             val (parent, videoId) = split(single.mediaId) ?: (null to single.mediaId)
             if (parent != null) {
                 val songs = listed[parent] ?: run {
@@ -146,16 +147,9 @@ class CarLibrary(private val context: Context) {
         return song.toMediaItem()
     }
 
-    private suspend fun voice(query: String): MediaSession.MediaItemsWithStartPosition {
-        val songs = if (query.isBlank()) {
-            // "Play music": what was played lately, or the liked songs.
-            History.recents(History.records.value, MAX_SONGS).ifEmpty { LibraryStore.liked.value.map { it.toSong() } }.shuffled()
-        } else {
-            // The mixed search leads with YouTube's best match; songs only if it has none.
-            MusicRepository.search(query, SearchFilter.ALL).firstNotNullOfOrNull(::songOf)?.let(::listOf)
-                ?: MusicRepository.search(query, SearchFilter.SONGS).mapNotNull(::songOf).take(1)
-        }
-        Log.d(TAG, "voice request \"$query\": ${songs.size} song(s)")
+    private suspend fun voice(query: String?, extras: Bundle? = null): MediaSession.MediaItemsWithStartPosition {
+        val songs = VoiceCommandResolver.resolveVoiceSongs(query, extras, MAX_SONGS)
+        Log.d(TAG, "voice request \"${query.orEmpty()}\": ${songs.size} song(s)")
         return MediaSession.MediaItemsWithStartPosition(songs.map { it.toMediaItem() }, 0, 0L)
     }
 
