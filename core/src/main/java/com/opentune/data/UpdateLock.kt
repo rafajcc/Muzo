@@ -33,12 +33,8 @@ import okhttp3.Request
 object UpdateLock {
     /** How many releases the installed version may trail the newest one by. */
     const val MAX_BEHIND = 2
-    // TODO use a Muzo releases.json URL
-    // private const val SITE_LIST = "https://justshivv.github.io/Opentune/releases.json"
-    private const val SITE_LIST = ""
-    // TODO use a Muzo URL
-    // private const val API_LIST = "https://api.github.com/repos/justshivv/Opentune/releases?per_page=20"
-    private const val API_LIST = ""
+    private const val SITE_LIST = "https://rafajcc.github.io/Muzo/releases.json"
+    private const val API_LIST = "https://api.github.com/repos/rafajcc/Muzo/releases?per_page=20"
     private const val EVERY_MS = 60L * 60 * 1000
     private const val PREFS = "update-lock"
     private const val K_VERSIONS = "versions"
