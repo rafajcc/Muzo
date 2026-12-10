@@ -417,14 +417,11 @@ fun AppRoot(vm: PlayerViewModel) {
             is LinkTarget.Player -> playerOpen = true
             is LinkTarget.PlaySearch -> {
                 vm.player.connected.first { it }
-                if (link.query.isBlank()) {
-                    val recent = com.opentune.data.history.History.recents(com.opentune.data.history.History.records.value, 50)
-                    if (recent.isNotEmpty()) vm.playAll(recent, 0, true, "Recently played")
+                val songs = com.opentune.playback.VoiceCommandResolver.resolveVoiceSongs(link.query, link.extras, 100)
+                if (songs.isNotEmpty()) {
+                    vm.playAll(songs, 0, true, link.query.ifBlank { "Voice Search" })
                 } else {
-                    // YouTube's best match leads the mixed search; autoplay follows it with radio.
-                    val match = runCatching { MusicRepository.search(link.query, SearchFilter.ALL) }.getOrDefault(emptyList())
-                        .firstNotNullOfOrNull { (it as? SearchResult.TopTrack)?.song ?: (it as? SearchResult.Track)?.song }
-                    if (match != null) vm.play(match, link.query) else com.opentune.data.Pills.error(com.opentune.i18n.Tr.f("Nothing found for \"{0}\"", link.query))
+                    com.opentune.data.Pills.error(com.opentune.i18n.Tr.f("Nothing found for \"{0}\"", link.query))
                 }
             }
             null -> return@LaunchedEffect

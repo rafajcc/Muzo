@@ -12,8 +12,8 @@ import kotlinx.coroutines.flow.asStateFlow
 sealed interface LinkTarget {
     data class Song(val videoId: String) : LinkTarget
     data class Browse(val browseId: String) : LinkTarget
-    /** "Play … on OpenTune" from the Assistant; blank means "play some music". */
-    data class PlaySearch(val query: String) : LinkTarget
+    /** "Play … on Muzo" from the Assistant; blank means "play some music". */
+    data class PlaySearch(val query: String, val extras: android.os.Bundle? = null) : LinkTarget
     /** A song on another service (Apple Music, Deezer, Tidal…), to find and play here. */
     data class Elsewhere(val url: String) : LinkTarget
     /** A Spotify playlist, album or song shared to the app, to bring over. */
@@ -78,7 +78,7 @@ object Links {
             return
         }
         if (intent.action == MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH) {
-            _incoming.value = LinkTarget.PlaySearch(intent.getStringExtra(SearchManager.QUERY).orEmpty())
+            _incoming.value = LinkTarget.PlaySearch(intent.getStringExtra(SearchManager.QUERY).orEmpty(), intent.extras)
             return
         }
         val text = when (intent.action) {

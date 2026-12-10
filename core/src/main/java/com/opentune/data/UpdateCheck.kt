@@ -34,7 +34,7 @@ import kotlinx.serialization.json.longOrNull
 import okhttp3.Request
 
 /**
- * Whether a newer OpenTune is published on GitHub Releases, and which of its
+ * Whether a newer Muzo is published on GitHub Releases, and which of its
  * APKs fits this phone.
  *
  * GitHub's API allows 60 requests an hour from one address, and on mobile
@@ -43,10 +43,16 @@ import okhttp3.Request
  * such limit, and the APK's address is built from the release's file names.
  */
 object UpdateCheck {
-    private const val LATEST = "https://api.github.com/repos/justshivv/Opentune/releases/latest"
-    private const val LATEST_PAGE = "https://github.com/justshivv/Opentune/releases/latest"
+    // TODO use valid URLs, don't remove this until it's implemented
+//    private const val LATEST = "https://api.github.com/repos/justshivv/Opentune/releases/latest"
+//     private const val LATEST_PAGE = "https://github.com/justshivv/Opentune/releases/latest"
+//     private const val DOWNLOADS = "https://github.com/justshivv/Opentune/releases/download"
+//     const val RELEASES_PAGE = "https://github.com/justshivv/Opentune/releases"
+    private const val LATEST = ""
+    private const val LATEST_PAGE = ""
     private const val DOWNLOADS = "https://github.com/justshivv/Opentune/releases/download"
     const val RELEASES_PAGE = "https://github.com/justshivv/Opentune/releases"
+
     /** How often the automatic check goes online, at most. */
     private const val AUTO_EVERY_MS = 6L * 60 * 60 * 1000
     /**

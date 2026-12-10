@@ -812,6 +812,7 @@ class PlaybackService : MediaLibraryService() {
     private val sessionCallback = object : MediaLibrarySession.Callback {
         /** Every controller (notification, Android Auto, Bluetooth) also gets Like and Shuffle. */
         override fun onConnect(session: MediaSession, controller: MediaSession.ControllerInfo): MediaSession.ConnectionResult {
+            Log.d(TAG, "onConnect: pkg=${controller.packageName}, uid=${controller.uid}")
             val commands = MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon()
                 .add(LIKE_COMMAND)
                 .add(SHUFFLE_COMMAND)
@@ -873,6 +874,7 @@ class PlaybackService : MediaLibraryService() {
             startIndex: Int,
             startPositionMs: Long,
         ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> = scope.future {
+            Log.d(TAG, "onSetMediaItems: pkg=${controller.packageName}, items=${mediaItems.size}, query='${mediaItems.firstOrNull()?.requestMetadata?.searchQuery}'")
             car.resolve(mediaItems, startIndex, startPositionMs)
         }
 

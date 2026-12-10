@@ -114,6 +114,7 @@ class CarLibrary(private val context: Context) {
      */
     suspend fun resolve(items: List<MediaItem>, startIndex: Int, startPositionMs: Long): MediaSession.MediaItemsWithStartPosition {
         val single = items.singleOrNull()
+        Log.d(TAG, "resolve: count=${items.size}, singleId='${single?.mediaId}', searchQuery='${single?.requestMetadata?.searchQuery}', extrasKeys=${single?.requestMetadata?.extras?.keySet()?.joinToString()}")
         if (single != null) {
             val query = single.requestMetadata.searchQuery
             val extras = single.requestMetadata.extras
