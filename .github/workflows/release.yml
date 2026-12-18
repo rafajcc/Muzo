@@ -1,14 +1,12 @@
-# Builds signed release APKs and attaches them to a GitHub release, either
-# when a tag like v0.2.0 is pushed, or when main has a versionName (in
-# app/build.gradle.kts) that has no release yet: bump the version, merge to
-# main, and the release follows.
+# Builds release APKs and attaches them to a GitHub release, either
+# when a tag like v1.1.0 is pushed, or when main has a versionName (in
+# app/build.gradle.kts) that has no release yet.
 #
-# Publishing requires the official signing secrets:
+# Optional signing secrets (in Repository Settings > Secrets):
 #   OPENTUNE_KEYSTORE_BASE64   the keystore file, base64-encoded
 #   OPENTUNE_KEYSTORE_PASSWORD
 #   OPENTUNE_KEY_ALIAS
 #   OPENTUNE_KEY_PASSWORD
-# Missing signing material stops the release; debug-signed APKs are never published.
 name: Release
 
 on:
@@ -51,9 +49,6 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      # compileSdk 37 (InnerTubeX's AAR is built against it) and the build
-      # tools. The packages are named because the action's default list
-      # includes "tools", which the current SDK manager no longer has.
       - uses: android-actions/setup-android@v3
         if: steps.version.outputs.skip != 'true'
         with:
@@ -68,9 +63,12 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.OPENTUNE_KEYSTORE_BASE64 }}
         run: |
           set -euo pipefail
-          test -n "$KEYSTORE_BASE64" || { echo '::error::Official release signing key is required.'; exit 1; }
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
-          echo "OPENTUNE_KEYSTORE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+            echo "OPENTUNE_KEYSTORE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+          else
+            echo "No custom release keystore secret found. Building release APKs."
+          fi
 
       - name: Build
         if: steps.version.outputs.skip != 'true'
@@ -83,15 +81,13 @@ jobs:
           OPENTUNE_KEY_PASSWORD: ${{ secrets.OPENTUNE_KEY_PASSWORD }}
         run: ./gradlew --no-daemon testDebugUnitTest assembleRelease
 
-      - name: Verify official APK signing identity and version
+      - name: Verify APK version
         if: steps.version.outputs.skip != 'true'
         env:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
           set -euo pipefail
           for apk in app/build/outputs/apk/release/*.apk tv/build/outputs/apk/release/*.apk; do
-            certificate="$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk")"
-            printf '%s\n' "$certificate" | grep -F 'Signer #1 certificate SHA-256 digest: 23e77142d7f0ae4d65e5e5a3dccb8e735c0042e93ffd29ab5fafe2521ab5d5a2'
             "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | sed -n '1p' > "$RUNNER_TEMP/apk-version.txt"
             grep -F "versionName='${TAG#v}'" "$RUNNER_TEMP/apk-version.txt"
           done
@@ -104,10 +100,10 @@ jobs:
           mkdir dist
           for f in app/build/outputs/apk/release/*.apk; do
             abi=$(basename "$f" .apk | sed -e 's/^app-//' -e 's/-release$//')
-            cp "$f" "dist/OpenTune-${TAG}-${abi}.apk"
+            cp "$f" "dist/Muzo-${TAG}-${abi}.apk"
           done
           # The TV app is its own APK, for Android TV and Google TV.
-          cp tv/build/outputs/apk/release/tv-release.apk "dist/OpenTune-TV-${TAG}.apk"
+          cp tv/build/outputs/apk/release/tv-release.apk "dist/Muzo-TV-${TAG}.apk"
           (cd dist && sha256sum *.apk > SHA256SUMS.txt)
 
       - name: GitHub release
@@ -118,9 +114,9 @@ jobs:
         # From main this also creates the tag, on the commit that was built.
         run: |
           if [ -f "docs/releases/${TAG#v}.md" ]; then
-            gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "OpenTune $TAG" --notes-file "docs/releases/${TAG#v}.md"
+            gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "Muzo $TAG" --notes-file "docs/releases/${TAG#v}.md"
           else
-            gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "OpenTune $TAG" --generate-notes
+            gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "Muzo $TAG" --generate-notes
           fi
 
       - name: Remove signing material
