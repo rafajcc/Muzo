@@ -9,9 +9,15 @@ plugins {
  * and a screen across the room, on the same :core as the phone, watch and
  * desktop apps. Its version is the phone app's, read from app/build.gradle.kts.
  */
+val envVersionName = providers.environmentVariable("APP_VERSION_NAME").orNull
+val envVersionCode = providers.environmentVariable("APP_VERSION_CODE").map { it.toInt() }.orNull
+
 val appBuild = rootProject.file("app/build.gradle.kts").readText()
-val appVersionName = Regex("""versionName = "([^"]+)"""").find(appBuild)!!.groupValues[1]
-val appVersionCode = Regex("""versionCode = (\d+)""").find(appBuild)!!.groupValues[1].toInt()
+val defaultVersionName = Regex("""versionName = [^\n"]*"([^"]+)"""").find(appBuild)?.groupValues?.get(1) ?: "1.1.0"
+val defaultVersionCode = Regex("""versionCode = (\d+)""").find(appBuild)?.groupValues?.get(1)?.toIntOrNull() ?: 47
+
+val appVersionName = envVersionName ?: defaultVersionName
+val appVersionCode = envVersionCode ?: defaultVersionCode
 
 android {
     namespace = "com.opentune.tv"

@@ -10,12 +10,15 @@ android {
     // InnerTubeX's AAR is compiled against 37; targetSdk (runtime behaviour) stays 36.
     compileSdk = 37
 
+    val envVersionName = providers.environmentVariable("APP_VERSION_NAME").orNull
+    val envVersionCode = providers.environmentVariable("APP_VERSION_CODE").map { it.toInt() }.orNull
+
     defaultConfig {
         applicationId = "com.opentune"
         minSdk = 26
         targetSdk = 36
-        versionCode = 47
-        versionName = "1.1.0"
+        versionCode = envVersionCode ?: 47
+        versionName = envVersionName ?: "1.1.0"
         // This version's store changelog, shown as What's new when a release
         // goes out before the app's own notes for it are written.
         val changelog = rootProject.file("fastlane/metadata/android/en-US/changelogs/$versionCode.txt")

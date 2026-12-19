@@ -19,9 +19,15 @@ plugins {
 // core makes the NewPipe jar used below.
 evaluationDependsOn(":core")
 
+val envVersionName = providers.environmentVariable("APP_VERSION_NAME").orNull
+val envVersionCode = providers.environmentVariable("APP_VERSION_CODE").orNull
+
 val appBuild = rootProject.file("app/build.gradle.kts").readText()
-val appVersionName = Regex("""versionName = "([^"]+)"""").find(appBuild)!!.groupValues[1]
-val appVersionCode = Regex("""versionCode = (\d+)""").find(appBuild)!!.groupValues[1]
+val defaultVersionName = Regex("""versionName = [^\n"]*"([^"]+)"""").find(appBuild)?.groupValues?.get(1) ?: "1.1.0"
+val defaultVersionCode = Regex("""versionCode = [^\n]*(\d+)""").find(appBuild)?.groupValues?.get(1) ?: "47"
+
+val appVersionName = envVersionName ?: defaultVersionName
+val appVersionCode = envVersionCode ?: defaultVersionCode
 
 val coreSources = rootProject.file("core/src/main/java")
 val sharedFromCore = listOf(
