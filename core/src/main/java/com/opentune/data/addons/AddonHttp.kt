@@ -79,10 +79,6 @@ object AddonHttp {
             var outgoing = Request.Builder().url(address).header("Accept", if (prefix) "*/*" else "application/json")
                 .apply { if (agent != null) header("User-Agent", agent) }
                 .apply { if (prefix) header("Range", "bytes=0-${limit - 1}") }.build()
-            if (FirstPartyAddonAuth.protects(address)) {
-                reportAddonRequestStage("verifying device with source")
-                outgoing = FirstPartyAddonAuth.authorize(outgoing)
-            }
             reportAddonRequestStage("waiting for source connection")
             val response = slots.withPermit(address.host, catalogue) {
                 reportAddonRequestStage(stage)
