@@ -36,29 +36,36 @@ android {
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
         }
     }
     compileSdk = 37
 
     defaultConfig {
         minSdk = 26
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        consumerProguardFiles("consumer-rules.pro")
-
+        // OpenTune's own bit-perfect outputs (src/main/cpp): the USB driver and exclusive AAudio.
+        externalNativeBuild { cmake { cppFlags += "-std=c++17" } }
         buildConfigField("String", "VERSION_NAME", "\"$appVersionName\"")
-        buildConfigField("String", "VERSION_CODE", "\"$appVersionCode\"")
+        buildConfigField("int", "VERSION_CODE", appVersionCode)
         buildConfigField("String", "LASTFM_API_KEY", lastFmCredential("LASTFM_API_KEY"))
         buildConfigField("String", "LASTFM_API_SECRET", lastFmCredential("LASTFM_API_SECRET"))
-        buildConfigField("String", "DISCORD_APP_ID", "\"" + (providers.environmentVariable("DISCORD_APP_ID").orNull.orEmpty().trim().takeIf { it.matches(Regex("\\d{17,20}")) } ?: "") + "\"")
+        // OpenTune's Discord application (named "OpenTune"), which heads the phone's Discord card.
+        buildConfigField("String", "DISCORD_APP_ID", providers.environmentVariable("DISCORD_APP_ID").orNull.orEmpty().trim().let { id ->
+            require(id.isEmpty() || id.matches(Regex("[0-9]{17,20}"))) { "DISCORD_APP_ID must be a Discord application id" }
+            "\"$id\""
+        })
+        consumerProguardFiles("consumer-rules.pro")
     }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures {
         buildConfig = true
+    }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
@@ -68,36 +75,77 @@ kotlin {
     }
 }
 
+/*
+ * NewPipeExtractor ships its own org.schabi.newpipe.extractor.utils.Utils, and
+ * src/main/java carries a patched copy at the same package path (see that
+ * file for why). A release build merges every input into one dex set, where
+ * D8 rejects the duplicate type outright, so the library's copy is stripped
+ * from its jar before it reaches dexing, leaving exactly one definition.
+ *
+ * The artifact is resolved on its own and non-transitive purely to re-jar it;
+ * its transitive dependencies are declared by hand below, since dropping the
+ * module drops them too.
+ */
+val newPipeExtractorRaw: Configuration by configurations.creating {
+    isTransitive = false
+    isCanBeConsumed = false
+}
 dependencies {
-    // ---- Compose (UI models and color quantizing only; no Compose UI) ----
-    val composeBom = platform("androidx.compose:compose-bom:2026.03.01")
-    implementation(composeBom)
-    implementation("androidx.compose.ui:ui-graphics")
-    implementation("com.materialkolor:material-kolor:4.0.0")
+    newPipeExtractorRaw("com.github.TeamNewPipe:NewPipeExtractor:v0.26.3")
+}
+val newPipeExtractorStripped = tasks.register<org.gradle.api.tasks.bundling.Jar>(
+    "stripNewPipeExtractorUtils"
+) {
+    archiveFileName.set("NewPipeExtractor-v0.26.3-noutils.jar")
+    destinationDirectory.set(layout.buildDirectory.dir("stripped-libs"))
+    // `elements` keeps resolution lazy: the jar is only opened when this task runs,
+    // not while Gradle configures the build.
+    from(newPipeExtractorRaw.elements.map { jars -> jars.map { zipTree(it.asFile) } }) {
+        exclude("org/schabi/newpipe/extractor/utils/Utils.class")
+        exclude("org/schabi/newpipe/extractor/utils/Utils\$*.class")
+    }
+}
 
-    // ---- Network & Parsing ----
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+dependencies {
+    // The apps use these types directly too, so they're passed on.
+    api("androidx.core:core-ktx:1.15.0")
+    api("androidx.work:work-runtime-ktx:2.10.1")
+    api("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
 
-    // ---- Media, Player & WorkManager ----
-    implementation("androidx.media3:media3-exoplayer:1.5.0")
-    implementation("androidx.media3:media3-exoplayer-hls:1.5.0")
-    implementation("androidx.media3:media3-session:1.5.0")
-    // Audio DSP: 10-band parametric equalizer, bass boost, spatializer.
-    implementation("androidx.media3:media3-effect:1.5.0")
-    implementation("androidx.work:work-runtime-ktx:2.10.0")
+    // ---- Media playback: Media3 / ExoPlayer ----
+    api("androidx.media3:media3-exoplayer:1.11.0")
+    api("androidx.media3:media3-session:1.11.0")
+    api("androidx.media3:media3-common:1.11.0")
+    api("androidx.media3:media3-datasource-okhttp:1.11.0")
+    api("androidx.media3:media3-database:1.11.0")
+    // Internet radio stations that stream HLS rather than Icecast.
+    api("androidx.media3:media3-exoplayer-hls:1.11.0")
+    api("androidx.media3:media3-exoplayer-dash:1.11.0")
+    api("org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.11.0")
 
-    // ---- Database ----
-    implementation("androidx.room:room-runtime:2.6.1")
-    implementation("androidx.room:room-ktx:2.6.1")
+    // ---- Innertube (YouTube Music) client: Ktor + kotlinx.serialization ----
+    api("io.ktor:ktor-client-core:3.5.2")
+    api("io.ktor:ktor-client-okhttp:3.5.2")
+    api("io.ktor:ktor-client-content-negotiation:3.5.2")
+    api("io.ktor:ktor-serialization-kotlinx-json:3.5.2")
 
-    // ---- Coroutines & Lifecycle ----
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
-    implementation("androidx.core:core-ktx:1.15.0")
+    // ---- InnerTubeX: a second stream extractor (client catalog, cipher tiers, PoTokens) ----
+    // Ktor and serialization above are held at its versions.
+    api("com.github.MetrolistGroup.innertubex:innertubex-android:v0.7.4")
+    api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
+
+    // ---- Stream resolution: NewPipe solves YouTube's signature + `n` throttling ----
+    // Pinned to v0.26.3: the newer v0.26.4's player-JS parser fails to parse
+    // the current player build's deobfuscation function.
+    api(files(newPipeExtractorStripped))
+    api("com.github.TeamNewPipe:nanojson:e9d656ddb49a412a5a0a5d5ef20ca7ef09549996")
+    api("org.jsoup:jsoup:1.22.2")
+    api("com.google.code.findbugs:jsr305:3.0.2")
+    api("com.google.protobuf:protobuf-javalite:4.35.0")
+    api("org.mozilla:rhino:1.8.1")
+    api("org.mozilla:rhino-engine:1.8.1")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.17")
     testImplementation("androidx.test:core:1.7.0")
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
 }
