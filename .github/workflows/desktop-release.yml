@@ -68,6 +68,7 @@ jobs:
   desktop:
     needs: release
     if: needs.release.outputs.tag != ''
+    continue-on-error: ${{ matrix.experimental || false }}
     strategy:
       fail-fast: false
       matrix:
@@ -76,8 +77,11 @@ jobs:
             tasks: :desktop:packageDeb :desktop:packageRpm
           - os: windows-latest
             tasks: :desktop:packageMsi :desktop:packageExe
+          # GitHub macos-latest hosted runners frequently experience queue capacity limits or timeout during runner allocation.
+          # Setting continue-on-error allows the release workflow to complete even if GitHub macos runner availability fails.
           - os: macos-latest
             tasks: :desktop:packageDmg
+            experimental: true
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     env:
