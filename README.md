@@ -1,43 +1,9 @@
-<p align="center">
-  <img src="docs/banner.jpg" alt="OpenTune: a free, open-source music player for Android, built on YouTube Music" width="100%">
-</p>
-
-<p align="center">
-  <a href="https://github.com/justshivv/Opentune/releases/latest"><b>Download</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://justshivv.github.io/Opentune/">Website</a>
-  &nbsp;·&nbsp;
-  <a href="https://justshivv.github.io/Opentune/player/">Web player</a>
-  &nbsp;·&nbsp;
-  <a href="docs/features.md">Features</a>
-  &nbsp;·&nbsp;
-  <a href="https://discord.gg/6udrCVh5n">Discord</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/justshivv/Opentune/actions/workflows/ci.yml"><img src="https://github.com/justshivv/Opentune/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
-  <img src="https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a>
-  <a href="#readme"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fopentune-usage.create-a-new-site-with-sites.workers.dev%2Fv1%2Fbadge%3Fmetric%3Dinstallations%26label%3Dinstalls&cacheSeconds=300" alt="Installations reported"></a>
-  <a href="#readme"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fopentune-usage.create-a-new-site-with-sites.workers.dev%2Fv1%2Fbadge%3Fmetric%3Ddaily%26label%3Dlistening%2520today&cacheSeconds=300" alt="Installations active today"></a>
-  <a href="#readme"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fopentune-usage.create-a-new-site-with-sites.workers.dev%2Fv1%2Fbadge%3Flabel%3Dactive%2520this%2520month&cacheSeconds=300" alt="Active installations this month"></a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/311235?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-311235" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/311235/daily?language=Kotlin" alt="justshivv%2FOpentune | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/311235?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-311235" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/311235" alt="justshivv%2FOpentune | Trendshift" width="250" height="55"/></a>
-</p>
-
-<p align="center">
-  <a href="https://rookieenough.github.io/Orion-Data/redirect.html?id=opentune&icon=https%3A%2F%2Fjustshivv.github.io%2FOpentune%2Ficon-512.png"><img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/refs/heads/main/assets/orion-badge.png" alt="Get it on Orion Store" height="52"></a>
-</p>
-
 # Muzo
 
-A free music player for the YouTube Music catalogue, with no ads, no account
-and no subscription. It runs on Android phones and TVs, Windows, macOS, Linux
-and in the browser. Sign in only if you want your likes and playlists.
+A free, open-source music player for the YouTube Music catalogue, with no ads, no account and no subscription. It runs on Android phones and TVs, Windows, macOS, Linux and in the browser. Sign in only if you want your likes and playlists.
+
+> [!NOTE]
+> **Muzo** is a standalone open-source fork based on [OpenTune](https://github.com/justshivv/Opentune), created by `justshivv` and contributors under the GPL-3.0 license.
 
 <p align="center">
   <img src="site/img/app/fullcover.webp" alt="The player, its cover filling the top of the screen" width="19%">
@@ -51,10 +17,10 @@ and in the browser. Sign in only if you want your likes and playlists.
 
 | Where | How |
 |---|---|
-| **Android phone or tablet** | Download the APK from the [latest release](https://github.com/justshivv/Opentune/releases/latest), open it and allow the install. Android 8.0 or newer. |
-| **Android TV, Google TV** | Install `Muzo-TV-<version>.apk` from the [releases](https://github.com/justshivv/Opentune/releases) and sign in by scanning a code with your phone. [More](docs/install.md#android-tv) |
-| **Windows, macOS, Linux** | Desktop builds are attached to the [latest release](https://github.com/justshivv/Opentune/releases/latest). |
-| **Browser** | Open the [web player](https://justshivv.github.io/Opentune/player/). It needs a small companion extension. [More](docs/install.md#web-player-preview) |
+| **Android phone or tablet** | Download the APK from the [latest release](https://github.com/rafajcc/Muzo/releases/latest), open it and allow the install. Android 8.0 or newer. |
+| **Android TV, Google TV** | Install `Muzo-TV-<version>.apk` from the [releases](https://github.com/rafajcc/Muzo/releases) and sign in by scanning a code with your phone. [More](docs/install.md#android-tv) |
+| **Windows, macOS, Linux** | Desktop builds are attached to the [latest release](https://github.com/rafajcc/Muzo/releases/latest). |
+| **Browser** | Open the [web player](https://rafajcc.github.io/Muzo/player/). It needs a small companion extension. [More](docs/install.md#web-player-preview) |
 | **iPhone, iPad** (early build) | Through SideStore or AltStore, with your own Apple ID. [Steps](docs/install.md#iphone-and-ipad) |
 
 On Android, `arm64-v8a` fits almost every recent phone and `universal` runs on
@@ -127,13 +93,13 @@ signing and the project layout are in [docs/building.md](docs/building.md).
 Muzo has no ads and needs no account. Usage counting sends a random
 installation ID, the app version and daily play totals; never song names,
 accounts or listening history. You can turn it off under Settings › About.
-[What is counted](docs/usage-counts.md) · [Privacy policy](https://justshivv.github.io/Opentune/privacy/)
+[What is counted](docs/usage-counts.md) · [Privacy policy](https://rafajcc.github.io/Muzo/privacy/)
 
 ## Community
 
 Questions, ideas and bug reports are welcome on
 [Discord](https://discord.gg/6udrCVh5n) and in the
-[issues](https://github.com/justshivv/Opentune/issues).
+[issues](https://github.com/rafajcc/Muzo/issues).
 
 ## Disclaimer
 

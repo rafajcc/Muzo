@@ -11,8 +11,8 @@ def prepare(commit, output):
     if not re.fullmatch(r'[0-9a-f]{40}', commit):
         raise ValueError('Use the full 40-character source commit SHA')
     gradle = (ROOT / 'app/build.gradle.kts').read_text()
-    version = re.search(r'versionName = "([^"]+)"', gradle)[1]
-    code = int(re.search(r'versionCode = (\d+)', gradle)[1])
+    version = re.search(r'versionName = [^\n"]*"([^"]+)"', gradle)[1]
+    code = int(re.search(r'versionCode = [^\n]*(\d+)', gradle)[1])
     metadata = ROOT / 'fastlane/metadata/android'
     locale = metadata / 'en-US'
     for name, maximum in [('title.txt', 30), ('short_description.txt', 80), ('full_description.txt', 4000)]:

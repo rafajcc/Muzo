@@ -1858,8 +1858,8 @@ private fun settingsSections(
                 },
                 Entry("Source code", "github open source license gpl") {
                     NavRow("Source code", {
-                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, "https://github.com/justshivv/Opentune".toUri())) }
-                    }, summary = "github.com/justshivv/Opentune · GPL v3", icon = Icons.Rounded.Code)
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, "https://github.com/rafajcc/Muzo".toUri())) }
+                    }, summary = "github.com/rafajcc/Muzo · GPL v3", icon = Icons.Rounded.Code)
                 },
                 Entry("justshivv", "github developer creator justshivv") {
                     SettingRow(
